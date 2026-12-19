@@ -1,0 +1,11 @@
+#[total]
+fn larger(x: u32, y: u32) -> u32
+    ensures { result ≡ max x y }
+{
+    if x < y { y } else { x }
+}
+
+#[unconfined]
+fn main() {
+    println!("Hello, Rattle! max(17, 42) = {}", larger(17, 42));
+}

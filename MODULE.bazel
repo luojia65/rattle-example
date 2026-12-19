@@ -1,0 +1,11 @@
+bazel_dep(name = "rules_cc", version = "0.2.18")
+bazel_dep(name = "rules_rust", version = "0.74.0")
+
+rattle_repository = use_repo_rule("//:rattle.bzl", "rattle_repository")
+rattle_repository(name = "rattle")
+
+call_table = use_repo_rule("@rattle//logic/linux/table:call_table.bzl", "call_table")
+call_table(name = "call_table")
+
+antt_src = use_repo_rule("@rattle//bazel:antt_src.bzl", "antt_src")
+antt_src(name = "antt_src")
